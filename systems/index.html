@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ระบบ Moodata 3 ระบบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a document to read for the team and partners, calm and exact
+   IDEA a product catalogue: one chapter per system, each in its own brand colour
+   PICTURE the real screens, a large viewer per system with a strip of pages to flip
+   COLOUR white ground, ink near-black; HR red #cc1019, Yindee blue #1a6be0, office indigo #4b3fd1
+   TYPE IBM Plex Sans Thai 700 for titles, 400 for text
+   LAYOUT title and three system cards across the top; then each chapter text left, screens right; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5b606b,#a3a9b5);--line:light-dark(#e4e6eb,#2a2e37);--panel:light-dark(#f5f6f8,#181b21);--red:#cc1019;--blue:#1a6be0;--ind:#4b3fd1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+h2{font-size:clamp(26px,3vw,36px);font-weight:700}
+h3{font-size:17px;font-weight:600;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+.top{border-bottom:1px solid var(--line)}
+.lead{font-size:18px;color:var(--mute);margin-top:14px;max-width:62ch}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:500;padding:8px 14px;border-radius:999px;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel);outline:none}
+.nav i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.card{border-radius:16px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid var(--line);transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card .hd{padding:16px 18px 14px;color:#fff}
+.card .hd b{display:block;font-size:20px;line-height:1.2}
+.card .hd span{font-size:14px;opacity:.9}
+.card .shot{aspect-ratio:16/10;overflow:hidden;background:#dfe3ea}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.card dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:14px 18px 18px;gap:8px}
+.card dt{font-size:13px;color:var(--mute)}
+.card dd{margin:0;font-weight:700;font-size:20px;white-space:nowrap}
+.card dd small{font-size:13px;font-weight:500}
+.sys{border-top:6px solid var(--c)}
+.sys .tag{display:inline-block;color:var(--c);font-weight:600;font-size:15px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,48px);margin-top:22px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:color-mix(in srgb,var(--c) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 28%,transparent);border-radius:8px;padding:4px 10px;font-size:14px}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.state{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.state::before{content:"";width:9px;height:9px;border-radius:50%;background:#14a05a}
+.viewer{position:sticky;top:70px}
+.stage{border-radius:14px;overflow:auto;border:1px solid var(--line);background:#e9ecf1;aspect-ratio:16/10.2;box-shadow:0 1px 0 var(--line)}
+.stage img{width:100%}
+.stage.phone{display:flex;justify-content:center;padding:14px;background:color-mix(in srgb,var(--c) 14%,#eef0f4)}
+.stage.phone img{width:auto;max-width:300px;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:12px 2px 10px}
+.cap b{font-size:16px}
+.cap span{color:var(--mute);font-size:14px;white-space:nowrap}
+.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.strip button{flex:none;width:132px;scroll-snap-align:start;border:2px solid transparent;border-radius:10px;padding:0;background:var(--panel);cursor:pointer;text-align:left;color:var(--ink);font:inherit;overflow:hidden}
+.strip button img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.strip button span{display:block;font-size:13px;padding:5px 8px 7px;line-height:1.3}
+.strip button[aria-current=true]{border-color:var(--c)}
+.strip button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.ctrl{display:flex;gap:8px;margin-top:10px}
+.ctrl button{min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:0 16px;cursor:pointer}
+.ctrl button:hover{border-color:var(--c)}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.card .hd{grid-column:1/-1}.card dl{grid-template-columns:minmax(0,1fr);align-content:center}.grid{grid-template-columns:minmax(0,1fr)}.viewer{position:static;order:-1}}
+@media(max-width:600px){.card{display:flex}.card dl{grid-template-columns:repeat(3,minmax(0,1fr))}.strip button{width:112px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <h1>ระบบที่ Moodata ทำอยู่ 3 ระบบ</h1>
+  <p class="lead">ระบบ HR ที่ทำให้บริษัทลูกค้ารายหนึ่ง, ยินดี ผู้ช่วยงานบริษัทใน LINE ที่ขายเป็นห้องให้หลายบริษัท และระบบสำหรับสำนักงานบัญชี ทั้ง 3 ระบบเปิดใช้งานจริงแล้ว ภาพหน้าจอทุกภาพมาจากระบบจริง</p>
+  <div class="trio" id="trio"></div>
+ </div>
+</header>
+<nav class="nav"><div class="wrap">
+ <a href="#hr"><i style="background:var(--red)"></i>1 ระบบ HR บริษัทลูกค้า</a>
+ <a href="#yindee"><i style="background:var(--blue)"></i>2 ยินดี</a>
+ <a href="#office"><i style="background:var(--ind)"></i>3 สำนักงานบัญชี</a>
+</div></nav>
+<main id="main"></main>
+<footer class="band foot"><div class="wrap">
+ <p>ภาพของระบบ HR ใช้โหมดข้อมูลตัวอย่าง และเปลี่ยนชื่อบริษัทกับชื่อพนักงานเป็นชื่อสมมติแล้ว ภาพของสำนักงานบัญชีใช้ห้องทดลอง "สำนักงานบัญชีตัวอย่าง" ส่วนภาพยินดีมาจากห้องของ Moodata เอง</p>
+ <p>สรุป ณ 3 ธันวาคม 2569</p>
+</div></footer>
+<script>
+{
+const SYS=[
+ {id:'hr',c:'var(--red)',tag:'ระบบที่ 1',name:'ระบบ HR บริษัทลูกค้า',short:'ลา · OT · เงินเดือน',
+  lead:'ระบบบุคคลครบวงจรที่ทำให้บริษัทลูกค้ารายหนึ่ง (ไม่เปิดชื่อ) พนักงานยื่นลาและขอ OT จากมือถือผ่าน LINE ฝ่าย HR อนุมัติ คำนวณ OT ปิดเงินเดือน และส่งสลิปได้จากหน้าเว็บเดียว ไม่ต้องเปิด Google Sheets เอง',
+  users:'พนักงานใช้ผ่าน LINE บนมือถือ · HR และเจ้าของใช้หน้าเว็บบนคอม',
+  stats:[['หมวดงาน','8'],['ปิดเงินเดือน','10',' ขั้น'],['สถานะ','ใช้จริง']],
+  mods:['ยื่นลา + โควต้า','ขอ OT + คำนวณ 1 / 1.5 / 3 เท่า','อนุมัติในแอป แจ้งเตือน LINE','ปฏิทินการลาทั้งทีม','ปิดเงินเดือน 10 ขั้น + ด่านตรวจก่อนจ่าย','สลิปทางอีเมล + LINE + PDF','ภ.ง.ด.1 / 1ก · ประกันสังคม · กองทุนสงเคราะห์','50 ทวิ + กท.20','แฟ้มเอกสารพนักงาน','ออกสัญญาจากแม่แบบ + เซ็นออนไลน์','กระดิ่งแจ้งเตือน','ตั้งค่าวันหยุด / กะ / อัตราภาษี'],
+  tech:'LINE Bot + หน้าเว็บใน LINE (LIFF) · Google Apps Script · Google Sheets + Drive · Cloudflare Worker เก็บสำเนาให้หน้าเว็บเปิดเร็ว',
+  state:'ใช้งานจริงทุกเดือน ปิดเงินเดือนผ่านเว็บตั้งแต่ ส.ค. 2569',
+  shots:[['elf-home','หน้าแรก HR','ทางลัดยื่นลา ขอ OT และวันลาคงเหลือ'],['elf-phone','บนมือถือพนักงาน','เปิดจากเมนูใน LINE',1],['elf-dash','แดชบอร์ด','งานค้างอนุมัติและสรุปเอกสาร'],['elf-approve','อนุมัติทั้งหมด','ลา · OT · คำขอลงทะเบียน'],['elf-calendar','ปฏิทินการลา','ใครลาวันไหน แยกตามประเภท'],['elf-payroll','จัดการ Payroll','ภาพรวมทั้งปี ก่อนเข้าขั้นปิดเดือน'],['elf-docs','แฟ้มเอกสาร','เอกสารรายคน ขาดอะไร หมดอายุเมื่อไร'],['elf-config','ตั้งค่าระบบ','วันหยุด ข้อมูลบริษัท อัตราคำนวณ']]},
+ {id:'yindee',c:'var(--blue)',tag:'ระบบที่ 2',name:'ยินดี (Moodata Yindee)',short:'ผู้ช่วยงานบริษัทใน LINE + เว็บ',
+  lead:'ผู้ช่วยงานบริษัทที่อยู่ใน LINE และมีหน้าเว็บเต็มรูปแบบ แต่ละบริษัทลูกค้าได้ "ห้อง" ของตัวเอง เลือกเปิดเฉพาะโมดูลที่ซื้อ ครอบคลุมตั้งแต่การเงิน ภาษี บุคคล เงินเดือน งานทีม จนถึงห้องทำงาน AI ที่ร่างงานให้แล้วรอคนอนุมัติ',
+  users:'เจ้าของ ทีมงาน Moodata และพนักงานของบริษัทลูกค้า · เข้าผ่าน LINE หรืออีเมล + รหัส 6 หลัก',
+  stats:[['โมดูล','13'],['ห้องลูกค้า','7','+'],['ย้ายขึ้น Cloud','72','%']],
+  mods:['การเงิน: ใบสั่งจ่าย · เบิก · รายรับ · ธนาคาร','ภาษี: ภ.ง.ด.1/3/53 · ภ.พ.30 · 50 ทวิ','บุคคล: ทะเบียน · ลา · OT · กองทุน · ประกันกลุ่ม','เงินเดือน: ทะเบียนจ่าย · ค่าคอม · ภ.ง.ด.1ก','งาน: บอร์ด · งานจากอีเมล · แชทลูกค้า','ประเมินผลงาน KPI','เอกสารบัญชีรายเดือน','ปิดบริษัท (ชำระบัญชี)','ตรวจสอบบัญชี + กระดาษทำการ','ห้องทำงาน AI 6 โต๊ะ','ผู้ช่วย AI ในเว็บ','ระบบแจ้งปัญหา / พัฒนา','ตั้งค่าห้อง + สิทธิ์ผู้ใช้'],
+  tech:'LINE Bot + เว็บ (GitHub Pages) · Apps Script 4 โปรเจกต์ · Cloudflare Worker · กำลังย้ายข้อมูลไป Moodata Cloud (Next.js + Supabase)',
+  state:'ใช้งานจริงในหลายห้องลูกค้า กำลังย้ายระบบหลังบ้านขึ้น Cloud ทีละก้อน',
+  shots:[['yd-home','หน้าเลือกระบบ','ทุกโมดูลในห้องเดียว'],['yd-finance','ระบบการเงิน','เงินสด รายได้ รายจ่าย กำไร'],['yd-tax','ระบบภาษี','กำหนดยื่นและภาษีที่ต้องชำระ'],['yd-hr','ระบบบุคคล','กำลังคน แยกแผนก เข้าใหม่ / ลาออก'],['yd-payroll','ระบบเงินเดือน','ยอดรายเดือน ภาษี ประกันสังคม'],['yd-work','ระบบงาน','ภาพรวมประจำวันของทีม'],['yd-docs','ระบบเอกสาร','สถานะเอกสารบัญชีรายเดือน'],['yd-audit','ตรวจสอบบัญชี','ข้อตรวจรายเดือนเทียบแบบภาษี'],['yd-ai','ห้องทำงาน AI','ทีม AI ร่างงาน คนเป็นผู้อนุมัติ']]},
+ {id:'office',c:'var(--ind)',tag:'ระบบที่ 3',name:'ระบบสำนักงานบัญชี',short:'ยินดีช่วย · yindee-office.com',
+  lead:'เว็บสำหรับสำนักงานบัญชีที่ดูแลบริษัทลูกค้าหลายสิบถึงร้อยกว่าราย นำเข้าเงินเดือนของลูกค้าทุกบริษัทในที่เดียว ตรวจครบแล้วออก 50 ทวิ ภ.ง.ด.1ก และไฟล์ยื่นออนไลน์ได้ทันที พร้อมออกใบแจ้งหนี้ค่าบริการของสำนักงานเอง',
+  users:'เจ้าของและพนักงานสำนักงานบัญชี · แต่ละสำนักงานได้ที่อยู่เว็บของตัวเอง · สมัครทดลองใช้ฟรี 14 วัน',
+  stats:[['โมดูล','6'],['รองรับต่อสำนักงาน','150',' บริษัท'],['สถานะ','ใช้จริง']],
+  mods:['ทะเบียนบริษัทลูกค้า','นำเข้าเงินเดือนจาก Excel','ภ.ง.ด.1 · ภ.ง.ด.3 · สปส.1-10 รายเดือน','ภ.ง.ด.1ก + 50 ทวิ (ลายเซ็น + ตราประทับ)','ไฟล์ .txt สำหรับ RD Prep → e-Filing','ปุ่ม "ตรวจแล้ว" ต่อบริษัท × เดือน','รายรับ: ใบแจ้งหนี้ · ใบเสร็จ · สลิปจาก LINE','ติดตามงานบัญชี + ปฏิทิน','กองทุนสงเคราะห์','งานสอบบัญชี','ผู้ใช้ + สิทธิ์ของสำนักงาน'],
+  tech:'เว็บบน Cloudflare Pages · ฐานข้อมูล Supabase แยกข้อมูลแต่ละสำนักงาน · ล็อกอินรหัสผ่าน หรือรหัสทางอีเมล',
+  state:'เปิดใช้จริงแล้ว มีสำนักงานลูกค้ารายแรกนำเข้าข้อมูลแล้ว',
+  shots:[['01-home','หน้าแรกสำนักงาน','เลือกงานที่จะทำ'],['02-overview','รวมทุกบริษัท','เดือนไหนมีตัวเลข ตรวจแล้วกี่เดือน'],['05-month','เงินได้รายเดือน','แก้ตัวเลขหรือวางจาก Excel ได้'],['07-pnd1','ภ.ง.ด.1','ออกใบแนบและไฟล์ยื่นออนไลน์'],['11-pnd1k','ภ.ง.ด.1ก + 50 ทวิ','ทั้งปี รายคน พร้อมเลขที่ 50 ทวิ'],['l4-invoice','ใบแจ้งหนี้','ค่าบริการของสำนักงาน ส่งทาง LINE / อีเมล','','png']]}
+];
+const src=s=>'img/'+s[0]+'.'+(s[4]||'jpg');
+document.getElementById('trio').innerHTML=SYS.map(s=>`<a class="card" href="#${s.id}"><div class="hd" style="background:${s.c}"><span>${s.tag}</span><b>${s.name}</b><span>${s.short}</span></div><div class="shot"><img src="${src(s.shots[0])}" alt="หน้าแรกของ${s.name}" loading="eager"></div><dl>${s.stats.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}<small>${t[2]||''}</small></dd></div>`).join('')}</dl></a>`).join('');
+document.getElementById('main').innerHTML=SYS.map(s=>`<section class="band sys" id="${s.id}" style="--c:${s.c}"><div class="wrap"><span class="tag">${s.tag}</span><h2>${s.name}</h2><div class="grid"><div><p>${s.lead}</p><h3>ใครใช้</h3><p>${s.users}</p><h3>ทำอะไรได้บ้าง</h3><ul class="chips">${s.mods.map(m=>`<li>${m}</li>`).join('')}</ul><h3>สร้างด้วย</h3><p>${s.tech}</p><h3>สถานะ</h3><p class="state">${s.state}</p></div><div class="viewer" data-s="${s.id}"><div class="stage"><img alt=""></div><div class="cap"><b></b><span></span></div><div class="strip">${s.shots.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${t[1]}"><img src="${src(t)}" alt="" loading="lazy"><span>${t[1]}</span></button>`).join('')}</div><div class="ctrl"><button type="button" data-d="-1" aria-label="ภาพก่อนหน้า">‹ ก่อนหน้า</button><button type="button" data-d="1" aria-label="ภาพถัดไป">ถัดไป ›</button></div><p class="note">กดภาพเล็กเพื่อดูหน้าอื่น หน้าที่ยาวเลื่อนดูในกรอบได้</p></div></div></div></section>`).join('');
+const cur={};
+const show=(id,i)=>{const s=SYS.find(x=>x.id===id),n=s.shots.length;i=(i+n)%n;cur[id]=i;const v=document.querySelector(`.viewer[data-s="${id}"]`),t=s.shots[i],st=v.querySelector('.stage'),im=st.querySelector('img');
+ st.classList.toggle('phone',!!t[3]);im.src=src(t);im.alt=t[1]+' — '+t[2];st.scrollTop=0;v.querySelector('.cap b').textContent=t[1];v.querySelector('.cap span').textContent=(i+1)+' / '+n;v.querySelector('.cap b').title=t[2];
+ v.querySelectorAll('.strip button').forEach((b,k)=>b.setAttribute('aria-current',k===i));const b=v.querySelectorAll('.strip button')[i];b.parentNode.scrollTo({left:b.offsetLeft-b.parentNode.offsetLeft-8,behavior:'smooth'});
+ v.querySelector('.note').textContent=t[2]+' · กดภาพเล็กเพื่อดูหน้าอื่น';};
+document.querySelectorAll('.viewer').forEach(v=>{const id=v.dataset.s;show(id,0);
+ v.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i!=null)show(id,+b.dataset.i);else show(id,cur[id]+ +b.dataset.d);});
+ v.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(id,cur[id]+1);if(e.key==='ArrowLeft')show(id,cur[id]-1);});});
+}
+</script>
+</body>
+</html>
