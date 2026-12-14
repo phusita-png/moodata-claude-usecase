@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ระบบ Moodata 3 ระบบ</title>
+<title>ระบบ Moodata 4 ระบบ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +13,7 @@
    COLOUR white ground, ink near-black; HR red #cc1019, Yindee blue #1a6be0, office indigo #4b3fd1
    TYPE IBM Plex Sans Thai 700 for titles, 400 for text
    LAYOUT title and three system cards across the top; then each chapter text left, screens right; stacked on phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5b606b,#a3a9b5);--line:light-dark(#e4e6eb,#2a2e37);--panel:light-dark(#f5f6f8,#181b21);--red:#cc1019;--blue:#1a6be0;--ind:#4b3fd1}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5b606b,#a3a9b5);--line:light-dark(#e4e6eb,#2a2e37);--panel:light-dark(#f5f6f8,#181b21);--red:#cc1019;--blue:#1a6be0;--ind:#4b3fd1;--teal:#0d8a6a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -33,7 +33,7 @@ p{margin:0 0 12px;max-width:68ch}
 .nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:500;padding:8px 14px;border-radius:999px;font-size:15px}
 .nav a:hover,.nav a:focus-visible{background:var(--panel);outline:none}
 .nav i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
 .card{border-radius:16px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid var(--line);transition:transform .2s}
 .card:hover{transform:translateY(-3px)}
 .card .hd{padding:16px 18px 14px;color:#fff}
@@ -49,6 +49,9 @@ p{margin:0 0 12px;max-width:68ch}
 .sys .tag{display:inline-block;color:var(--c);font-weight:600;font-size:15px;margin-bottom:8px}
 .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,48px);margin-top:22px;align-items:start}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li.new{font-weight:600;border-color:var(--c)}.chips li.new::before{content:"ใหม่";background:var(--c);color:#fff;font-size:11px;font-weight:600;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.soon{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--mute);font-size:15px;height:100%}
+.stage.empty{display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 8%,var(--panel))}
 .chips li{background:color-mix(in srgb,var(--c) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 28%,transparent);border-radius:8px;padding:4px 10px;font-size:14px}
 .facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
 .facts dt{color:var(--mute)}
@@ -82,8 +85,8 @@ p{margin:0 0 12px;max-width:68ch}
 <body>
 <header class="band top">
  <div class="wrap">
-  <h1>ระบบที่ Moodata ทำอยู่ 3 ระบบ</h1>
-  <p class="lead">ระบบ HR ที่ทำให้บริษัทลูกค้ารายหนึ่ง, ยินดี ผู้ช่วยงานบริษัทใน LINE ที่ขายเป็นห้องให้หลายบริษัท และระบบสำหรับสำนักงานบัญชี ทั้ง 3 ระบบเปิดใช้งานจริงแล้ว ภาพหน้าจอทุกภาพมาจากระบบจริง</p>
+  <h1>ระบบที่ Moodata ทำอยู่ 4 ระบบ</h1>
+  <p class="lead">ระบบ HR ที่ทำให้บริษัทลูกค้ารายหนึ่ง, ยินดี ผู้ช่วยงานบริษัทใน LINE ที่ขายเป็นห้องให้หลายบริษัท, ระบบสำหรับสำนักงานบัญชี และโปรแกรมจัดไฟล์ลูกค้าที่ใช้ในเครื่องของ Moodata ภาพหน้าจอทุกภาพมาจากระบบจริง</p>
   <div class="trio" id="trio"></div>
  </div>
 </header>
@@ -91,11 +94,12 @@ p{margin:0 0 12px;max-width:68ch}
  <a href="#hr"><i style="background:var(--red)"></i>1 ระบบ HR บริษัทลูกค้า</a>
  <a href="#yindee"><i style="background:var(--blue)"></i>2 ยินดี</a>
  <a href="#office"><i style="background:var(--ind)"></i>3 สำนักงานบัญชี</a>
+ <a href="#files"><i style="background:var(--teal)"></i>4 จัดไฟล์ลูกค้า</a>
 </div></nav>
 <main id="main"></main>
 <footer class="band foot"><div class="wrap">
- <p>ภาพของระบบ HR ใช้โหมดข้อมูลตัวอย่าง และเปลี่ยนชื่อบริษัทกับชื่อพนักงานเป็นชื่อสมมติแล้ว ภาพของสำนักงานบัญชีใช้ห้องทดลอง "สำนักงานบัญชีตัวอย่าง" ส่วนภาพยินดีมาจากห้องของ Moodata เอง</p>
- <p>สรุป ณ 3 ธันวาคม 2569</p>
+ <p>ภาพของระบบ HR ใช้โหมดข้อมูลตัวอย่าง และเปลี่ยนชื่อบริษัทกับชื่อพนักงานเป็นชื่อสมมติแล้ว ภาพของสำนักงานบัญชีใช้ห้องทดลอง "สำนักงานบัญชีตัวอย่าง" ส่วนภาพยินดีมาจากห้องของ Moodata เอง และภาพจัดไฟล์ลูกค้าใช้โฟลเดอร์ทดลองที่มีแต่ไฟล์ชื่อสมมติ</p>
+ <p>สรุป ณ 14 ธันวาคม 2569</p>
 </div></footer>
 <script>
 {
@@ -117,17 +121,25 @@ const SYS=[
   state:'ใช้งานจริงในหลายห้องลูกค้า กำลังย้ายระบบหลังบ้านขึ้น Cloud ทีละก้อน',
   shots:[['yd-home','หน้าเลือกระบบ','ทุกโมดูลในห้องเดียว'],['yd-finance','ระบบการเงิน','เงินสด รายได้ รายจ่าย กำไร'],['yd-tax','ระบบภาษี','กำหนดยื่นและภาษีที่ต้องชำระ'],['yd-hr','ระบบบุคคล','กำลังคน แยกแผนก เข้าใหม่ / ลาออก'],['yd-payroll','ระบบเงินเดือน','ยอดรายเดือน ภาษี ประกันสังคม'],['yd-work','ระบบงาน','ภาพรวมประจำวันของทีม'],['yd-docs','ระบบเอกสาร','สถานะเอกสารบัญชีรายเดือน'],['yd-audit','ตรวจสอบบัญชี','ข้อตรวจรายเดือนเทียบแบบภาษี'],['yd-ai','ห้องทำงาน AI','ทีม AI ร่างงาน คนเป็นผู้อนุมัติ']]},
  {id:'office',c:'var(--ind)',tag:'ระบบที่ 3',name:'ระบบสำนักงานบัญชี',short:'ยินดีช่วย · yindee-office.com',
-  lead:'เว็บสำหรับสำนักงานบัญชีที่ดูแลบริษัทลูกค้าหลายสิบถึงร้อยกว่าราย นำเข้าเงินเดือนของลูกค้าทุกบริษัทในที่เดียว ตรวจครบแล้วออก 50 ทวิ ภ.ง.ด.1ก และไฟล์ยื่นออนไลน์ได้ทันที พร้อมออกใบแจ้งหนี้ค่าบริการของสำนักงานเอง',
+  lead:'เว็บสำหรับสำนักงานบัญชีที่ดูแลบริษัทลูกค้าหลายสิบถึงร้อยกว่าราย นำเข้าเงินเดือนของลูกค้าทุกบริษัทในที่เดียว ตรวจครบแล้วออก 50 ทวิ ภ.ง.ด.1ก และไฟล์ยื่นออนไลน์ได้ทันที พร้อมออกใบแจ้งหนี้ค่าบริการของสำนักงานเอง ตามเอกสารลูกค้ารายเดือน เช็กแบบและใบเสร็จสรรพากร และติดตามงานบัญชีกับงานสอบบัญชีได้ในเว็บเดียว',
   users:'เจ้าของและพนักงานสำนักงานบัญชี · แต่ละสำนักงานได้ที่อยู่เว็บของตัวเอง · สมัครทดลองใช้ฟรี 14 วัน',
-  stats:[['โมดูล','6'],['รองรับต่อสำนักงาน','150',' บริษัท'],['สถานะ','ใช้จริง']],
-  mods:['ทะเบียนบริษัทลูกค้า','นำเข้าเงินเดือนจาก Excel','ภ.ง.ด.1 · ภ.ง.ด.3 · สปส.1-10 รายเดือน','ภ.ง.ด.1ก + 50 ทวิ (ลายเซ็น + ตราประทับ)','ไฟล์ .txt สำหรับ RD Prep → e-Filing','ปุ่ม "ตรวจแล้ว" ต่อบริษัท × เดือน','รายรับ: ใบแจ้งหนี้ · ใบเสร็จ · สลิปจาก LINE','ติดตามงานบัญชี + ปฏิทิน','กองทุนสงเคราะห์','งานสอบบัญชี','ผู้ใช้ + สิทธิ์ของสำนักงาน'],
+  stats:[['โมดูล','8'],['รองรับต่อสำนักงาน','150',' บริษัท'],['สถานะ','ใช้จริง']],
+  mods:['ทะเบียนบริษัทลูกค้า (ปิดบริษัทได้ ข้อมูลไม่หาย)','นำเข้าเงินเดือนจาก Excel','ภ.ง.ด.1 · ภ.ง.ด.3 · ประกันสังคม สปส.1-10 รายเดือน','ภ.ง.ด.1ก + 50 ทวิ (ลายเซ็น + ตราประทับ)','ไฟล์ .txt สำหรับ RD Prep → e-Filing','กองทุนสงเคราะห์ลูกจ้าง',['แบบและใบเสร็จสรรพากร: ยื่นครบไหม มีใบเสร็จหรือยัง ทุกบริษัททุกเดือน (ข้อมูลจากโปรแกรมดึงใบเสร็จ)'],['ยืนยันยอดกับสรรพากร'],'ปุ่ม "ตรวจแล้ว" ต่อบริษัท × เดือน · ตัวเลขเปลี่ยนต้องตรวจใหม่','รายรับ: ใบแจ้งหนี้ทุกลูกค้าในคลิกเดียว · ใบเสร็จ (รับบางส่วนได้)','ค่าบริการประจำ · สินค้าและบริการ',['สลิป / 50 ทวิ จากลูกค้า · รายงาน 50 ทวิ · ลูกหนี้ค้างรับ'],['เอกสารลูกค้ารายเดือน: ใครส่งครบ/ขาด · ทวงในกลุ่ม LINE'],['ใบรับรองแทนใบเสร็จ'],'ติดตามงานบัญชี: งานของฉัน · งานรายปี · ปฏิทิน · ชุดงาน',['CPD ผู้ทำบัญชี'],['ติดตามงานสอบบัญชี: ปิดงบ · ส่งผู้สอบ · ประชุม · ยื่นงบ DBD / บอจ.5 / ภ.ง.ด.50 · ค่าสอบบัญชี'],['เครื่องมือ: รวมลิงก์เว็บที่สำนักงานใช้ประจำ'],'เว็บของสำนักงานเอง: ชื่อ โลโก้ สี หัวเอกสาร',['เชื่อม LINE OA · Google Drive · เชื่อมต่อโปรแกรมอื่น'],['สำรองข้อมูลทั้งสำนักงานเองได้'],'ผู้ใช้ + สิทธิ์ของสำนักงาน',['ผู้ดูแลระบบกลาง: แพ็ก · พักใช้สำนักงาน'],'คู่มือในเว็บ + วิดีโอ + สไลด์แนะนำ'],
   tech:'เว็บบน Cloudflare Pages · ฐานข้อมูล Supabase แยกข้อมูลแต่ละสำนักงาน · ล็อกอินรหัสผ่าน หรือรหัสทางอีเมล',
   state:'เปิดใช้จริงแล้ว มีสำนักงานลูกค้ารายแรกนำเข้าข้อมูลแล้ว',
-  shots:[['01-home','หน้าแรกสำนักงาน','เลือกงานที่จะทำ'],['02-overview','รวมทุกบริษัท','เดือนไหนมีตัวเลข ตรวจแล้วกี่เดือน'],['05-month','เงินได้รายเดือน','แก้ตัวเลขหรือวางจาก Excel ได้'],['07-pnd1','ภ.ง.ด.1','ออกใบแนบและไฟล์ยื่นออนไลน์'],['11-pnd1k','ภ.ง.ด.1ก + 50 ทวิ','ทั้งปี รายคน พร้อมเลขที่ 50 ทวิ'],['l4-invoice','ใบแจ้งหนี้','ค่าบริการของสำนักงาน ส่งทาง LINE / อีเมล','','png']]}
+  shots:[['01-home','หน้าแรกสำนักงาน','8 โมดูล เลือกงานที่จะทำ'],['13-filings','แบบและใบเสร็จสรรพากร','ยื่นครบไหม มีใบเสร็จหรือยัง ทุกบริษัททุกเดือน'],['14-cdocs','เอกสารลูกค้ารายเดือน','ใครส่งครบ ใครยังขาด ทวงในกลุ่ม LINE'],['15-work','ติดตามงานบัญชี','งานรายเดือนทุกบริษัท คนทำ / คนตรวจ / กำหนดยื่น'],['16-audit','ติดตามงานสอบบัญชี','ปิดงบ → ส่งผู้สอบ → ประชุม → ยื่นงบ DBD'],['02-overview','รวมทุกบริษัท','เดือนไหนมีตัวเลข ตรวจแล้วกี่เดือน'],['05-month','เงินได้รายเดือน','แก้ตัวเลขหรือวางจาก Excel ได้'],['07-pnd1','ภ.ง.ด.1','ออกใบแนบและไฟล์ยื่นออนไลน์'],['11-pnd1k','ภ.ง.ด.1ก + 50 ทวิ','ทั้งปี รายคน พร้อมเลขที่ 50 ทวิ'],['l4-invoice','ใบแจ้งหนี้','ค่าบริการของสำนักงาน ส่งทาง LINE / อีเมล','','png']]},
+ {id:'files',c:'var(--teal)',tag:'ระบบที่ 4',name:'จัดไฟล์ลูกค้า Moodata',short:'ดึงใบเสร็จสรรพากร · จัดแฟ้ม · เคลียร์เครื่อง',
+  lead:'โปรแกรมที่ติดตั้งบนคอมของ Moodata ใช้จัดการโฟลเดอร์ Downloads ไฟล์ของลูกค้าที่โหลดมาจะถูกแยกเข้าแฟ้มลูกค้าแต่ละรายตามเดือน ไฟล์เก่าย้ายไปเก็บไดรฟ์ D ไฟล์ซ้ำและไฟล์ขยะถูกคัดออกให้ ทำงานคู่กับตัวดึงใบเสร็จสรรพากร ใบเสร็จที่โหลดมาจะเข้าแฟ้ม "ใบเสร็จสรรพากร" ของลูกค้าเดือนนั้นทันที',
+  users:'ทีมบัญชี Moodata · ใช้บนเครื่อง Windows ในสำนักงาน',
+  stats:[['งาน','3'],['ทำงาน','ในเครื่อง'],['สถานะ','ใช้จริง']],
+  mods:[['งาน 1 ดึงแบบและใบเสร็จจาก e-Filing ตั้งชื่อไฟล์ให้เอง (ครั้งละไม่เกิน 36 เดือน)'],['อัดขั้นตอนให้ระบบกดเอง ทำครั้งเดียว'],['ส่งแบบ ใบเสร็จ และสถานะขึ้นเว็บสำนักงานบัญชียินดีให้เอง'],'งาน 2 จัดไฟล์เข้าโฟลเดอร์ลูกค้า × เดือน แอปเดาให้ว่าไฟล์ไหนของใคร',['ไฟล์ที่ชื่อไม่บอก ส่งให้ Claude อ่านเนื้อหาแล้วเดาลูกค้าและเดือน'],['รู้จักใบเสร็จสรรพากรจากชื่อไฟล์ เข้าโฟลเดอร์ "ใบเสร็จสรรพากร" ของเดือนนั้น'],'งาน 3 เคลียร์พื้นที่: ไฟล์ขยะ · ไฟล์ซ้ำ (เทียบเนื้อหาทุกไบต์) · ไฟล์เก่า','ย้ายไฟล์เก่าไปไดรฟ์อื่น แยกตามชนิดไฟล์','ไฟล์ขยะลงถังขยะ Windows กู้คืนได้','ไม่ย้ายหรือลบจนกว่าจะกดยืนยัน · ย้อนชุดที่ย้ายล่าสุดได้'],
+  tech:'โปรแกรมเดสก์ท็อปบน Windows · ทำงานในเครื่อง ไฟล์ลูกค้าไม่ออกนอกเครื่อง · รับไฟล์จากตัวดึงใบเสร็จสรรพากร',
+  state:'ติดตั้งใช้งานในเครื่องสำนักงานแล้ว เพิ่มกฎใบเสร็จสรรพากร ธ.ค. 2569',
+  shots:[['22-filer-sort','จัดไฟล์เข้าโฟลเดอร์ลูกค้า','แอปเดาลูกค้าและเดือนให้ทุกไฟล์'],['23-filer-plan','ดูแผนก่อนย้าย','เห็นทุกไฟล์ว่าจะไปอยู่ที่ไหน กดยืนยันก่อนจึงย้าย'],['21-filer-rd','ดึงใบเสร็จสรรพากร','เลือกงวด แบบ และลูกค้า แล้วส่งขึ้นเว็บยินดี'],['24-filer-clean','เคลียร์พื้นที่','ไฟล์ขยะ · ไฟล์ซ้ำ · ไฟล์เก่า']]}
 ];
 const src=s=>'img/'+s[0]+'.'+(s[4]||'jpg');
-document.getElementById('trio').innerHTML=SYS.map(s=>`<a class="card" href="#${s.id}"><div class="hd" style="background:${s.c}"><span>${s.tag}</span><b>${s.name}</b><span>${s.short}</span></div><div class="shot"><img src="${src(s.shots[0])}" alt="หน้าแรกของ${s.name}" loading="eager"></div><dl>${s.stats.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}<small>${t[2]||''}</small></dd></div>`).join('')}</dl></a>`).join('');
-document.getElementById('main').innerHTML=SYS.map(s=>`<section class="band sys" id="${s.id}" style="--c:${s.c}"><div class="wrap"><span class="tag">${s.tag}</span><h2>${s.name}</h2><div class="grid"><div><p>${s.lead}</p><h3>ใครใช้</h3><p>${s.users}</p><h3>ทำอะไรได้บ้าง</h3><ul class="chips">${s.mods.map(m=>`<li>${m}</li>`).join('')}</ul><h3>สร้างด้วย</h3><p>${s.tech}</p><h3>สถานะ</h3><p class="state">${s.state}</p></div><div class="viewer" data-s="${s.id}"><div class="stage"><img alt=""></div><div class="cap"><b></b><span></span></div><div class="strip">${s.shots.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${t[1]}"><img src="${src(t)}" alt="" loading="lazy"><span>${t[1]}</span></button>`).join('')}</div><div class="ctrl"><button type="button" data-d="-1" aria-label="ภาพก่อนหน้า">‹ ก่อนหน้า</button><button type="button" data-d="1" aria-label="ภาพถัดไป">ถัดไป ›</button></div><p class="note">กดภาพเล็กเพื่อดูหน้าอื่น หน้าที่ยาวเลื่อนดูในกรอบได้</p></div></div></div></section>`).join('');
+document.getElementById('trio').innerHTML=SYS.map(s=>`<a class="card" href="#${s.id}"><div class="hd" style="background:${s.c}"><span>${s.tag}</span><b>${s.name}</b><span>${s.short}</span></div><div class="shot">${s.shots.length?`<img src="${src(s.shots[0])}" alt="หน้าแรกของ${s.name}" loading="eager">`:`<div class="soon">ภาพหน้าจอกำลังตามมา</div>`}</div><dl>${s.stats.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}<small>${t[2]||''}</small></dd></div>`).join('')}</dl></a>`).join('');
+document.getElementById('main').innerHTML=SYS.map(s=>`<section class="band sys" id="${s.id}" style="--c:${s.c}"><div class="wrap"><span class="tag">${s.tag}</span><h2>${s.name}</h2><div class="grid"><div><p>${s.lead}</p><h3>ใครใช้</h3><p>${s.users}</p><h3>ทำอะไรได้บ้าง</h3><ul class="chips">${s.mods.map(m=>Array.isArray(m)?`<li class="new">${m[0]}</li>`:`<li>${m}</li>`).join('')}</ul><h3>สร้างด้วย</h3><p>${s.tech}</p><h3>สถานะ</h3><p class="state">${s.state}</p></div>${s.shots.length?`<div class="viewer" data-s="${s.id}"><div class="stage"><img alt=""></div><div class="cap"><b></b><span></span></div><div class="strip">${s.shots.map((t,i)=>`<button type="button" data-i="${i}" aria-label="${t[1]}"><img src="${src(t)}" alt="" loading="lazy"><span>${t[1]}</span></button>`).join('')}</div><div class="ctrl"><button type="button" data-d="-1" aria-label="ภาพก่อนหน้า">‹ ก่อนหน้า</button><button type="button" data-d="1" aria-label="ภาพถัดไป">ถัดไป ›</button></div><p class="note">กดภาพเล็กเพื่อดูหน้าอื่น หน้าที่ยาวเลื่อนดูในกรอบได้</p></div>`:`<div><div class="stage empty"><div class="soon">ภาพหน้าจอกำลังตามมา</div></div></div>`}</div></div></section>`).join('');
 const cur={};
 const show=(id,i)=>{const s=SYS.find(x=>x.id===id),n=s.shots.length;i=(i+n)%n;cur[id]=i;const v=document.querySelector(`.viewer[data-s="${id}"]`),t=s.shots[i],st=v.querySelector('.stage'),im=st.querySelector('img');
  st.classList.toggle('phone',!!t[3]);im.src=src(t);im.alt=t[1]+' — '+t[2];st.scrollTop=0;v.querySelector('.cap b').textContent=t[1];v.querySelector('.cap span').textContent=(i+1)+' / '+n;v.querySelector('.cap b').title=t[2];
